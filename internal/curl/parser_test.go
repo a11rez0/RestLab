@@ -91,6 +91,12 @@ func TestParse(t *testing.T) {
 			want:    nil,
 			wantErr: true,
 		},
+		{
+			name:    "Invalid shlex quoting",
+			curl:    `curl 'unclosed quote`,
+			want:    nil,
+			wantErr: true,
+		},
 	}
 
 	for _, tt := range tests {
