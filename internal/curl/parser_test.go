@@ -69,6 +69,19 @@ func TestParse(t *testing.T) {
 			wantErr: false,
 		},
 		{
+			name: "Implicit POST overridden by -G",
+			curl: `curl -d "data" -G http://example.com`,
+			want: &models.Request{
+				Method: "GET",
+				URL:    "http://example.com",
+				Headers: map[string]string{
+					"Content-Type": "application/x-www-form-urlencoded",
+				},
+				Body: `data`,
+			},
+			wantErr: false,
+		},
+		{
 			name: "Basic Auth",
 			curl: `curl -u username:password https://api.example.com`,
 			want: &models.Request{
