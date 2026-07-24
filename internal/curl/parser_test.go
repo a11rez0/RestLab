@@ -106,3 +106,16 @@ func TestParse(t *testing.T) {
 		})
 	}
 }
+
+func BenchmarkParse(b *testing.B) {
+	// Create a curl command with many -d arguments to trigger O(N^2) behavior
+	cmd := "curl http://example.com"
+	for i := 0; i < 10000; i++ {
+		cmd += " -d data"
+	}
+
+	b.ResetTimer()
+	for i := 0; i < b.N; i++ {
+		Parse(cmd)
+	}
+}

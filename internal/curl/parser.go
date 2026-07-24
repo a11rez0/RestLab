@@ -31,6 +31,7 @@ func Parse(curlCmd string) (*models.Request, error) {
 	}
 
 	var dataParts []string
+	hasGetOption := containsOption(args, "-G") || containsOption(args, "--get")
 
 	// Skip the 'curl' binary name
 	for i := 1; i < len(args); i++ {
@@ -56,7 +57,7 @@ func Parse(curlCmd string) (*models.Request, error) {
 			if i+1 < len(args) {
 				dataParts = append(dataParts, args[i+1])
 				// If method isn't explicitly set, curl defaults to POST when data is sent
-				if req.Method == "GET" && !containsOption(args, "-G") && !containsOption(args, "--get") {
+				if req.Method == "GET" && !hasGetOption {
 					req.Method = "POST"
 				}
 				i++
