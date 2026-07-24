@@ -116,7 +116,7 @@ func Parse(curlCmd string) (*models.Request, error) {
 
 	// Try to extract bearer token from headers to populate Auth model for better UI UX
 	if authHeader, exists := req.Headers["Authorization"]; exists {
-		if strings.HasPrefix(strings.ToLower(authHeader), "bearer ") {
+		if len(authHeader) >= 7 && strings.EqualFold(authHeader[:7], "bearer ") {
 			token := authHeader[7:]
 			req.Auth = &models.Auth{
 				Type:        "bearer",

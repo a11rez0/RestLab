@@ -2,6 +2,7 @@ package curl
 
 import (
 	"reflect"
+	"strings"
 	"testing"
 
 	"restlab/internal/models"
@@ -104,5 +105,16 @@ func TestParse(t *testing.T) {
 				t.Errorf("Parse() = \n%+v\nwant \n%+v", got, tt.want)
 			}
 		})
+	}
+}
+
+func BenchmarkParseAuthHeader(b *testing.B) {
+	// Create a long token to simulate a large JWT
+	longToken := "Bearer " + strings.Repeat("A", 2000)
+	curlCmd := `curl -H "Authorization: ` + longToken + `" https://api.example.com`
+
+	b.ResetTimer()
+	for i := 0; i < b.N; i++ {
+		_, _ = Parse(curlCmd)
 	}
 }
