@@ -69,6 +69,19 @@ func TestParse(t *testing.T) {
 			wantErr: false,
 		},
 		{
+			name: "Implicit POST with JSON auto-detection",
+			curl: `curl -d '{"a": 1}' http://example.com/resource`,
+			want: &models.Request{
+				Method: "POST",
+				URL:    "http://example.com/resource",
+				Headers: map[string]string{
+					"Content-Type": "application/json",
+				},
+				Body: `{"a": 1}`,
+			},
+			wantErr: false,
+		},
+		{
 			name: "Basic Auth",
 			curl: `curl -u username:password https://api.example.com`,
 			want: &models.Request{
